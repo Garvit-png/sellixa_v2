@@ -2,23 +2,60 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import { SITE } from "@/data/site";
 
 const Heatwave = dynamic(() => import("@/components/ui/Heatwave"), { ssr: false });
 
+// Deadline in IST
+const DEADLINE = new Date(SITE.applyDeadline);
+
+function getTimeLeft() {
+  const now = new Date();
+  const diff = DEADLINE.getTime() - now.getTime();
+  if (diff <= 0) return { days: 0, hrs: 0, min: 0, sec: 0, over: true };
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hrs:  Math.floor((diff / (1000 * 60 * 60)) % 24),
+    min:  Math.floor((diff / (1000 * 60)) % 60),
+    sec:  Math.floor((diff / 1000) % 60),
+    over: false,
+  };
+}
+
+function pad(n: number) {
+  return String(n).padStart(2, "0");
+}
+
 export default function Hero() {
   const [mounted, setMounted] = useState(false);
+  const [time, setTime] = useState({ days: 0, hrs: 0, min: 0, sec: 0, over: false });
 
+  // Text entrance
   useEffect(() => {
     const t = setTimeout(() => setMounted(true), 200);
     return () => clearTimeout(t);
   }, []);
+
+  // Countdown — only runs on client
+  useEffect(() => {
+    setTime(getTimeLeft());
+    const id = setInterval(() => setTime(getTimeLeft()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const units = [
+    { value: time.days, label: "days" },
+    { value: time.hrs,  label: "hrs"  },
+    { value: time.min,  label: "min"  },
+    { value: time.sec,  label: "sec"  },
+  ];
 
   return (
     <section
       id="hero"
       className="relative h-screen flex flex-col items-center justify-center overflow-hidden bg-[#0a0a0a]"
     >
-      {/* Heatwave background */}
+      {/* Heatwave */}
       <div className="absolute inset-0 z-0">
         <Heatwave
           colors={["#1a0a2e", "#d4af37", "#b8860b", "#0a0a0a", "#2d1b00", "#d4af37"]}
@@ -46,16 +83,16 @@ export default function Hero() {
         className="absolute inset-0 z-10 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 70% 55% at 50% 42%, rgba(10,10,10,0.72) 0%, rgba(10,10,10,0.25) 65%, transparent 100%)",
+            "radial-gradient(ellipse 72% 65% at 50% 45%, rgba(10,10,10,0.78) 0%, rgba(10,10,10,0.2) 70%, transparent 100%)",
         }}
       />
 
-      {/* Text — slides up from bottom */}
+      {/* Content */}
       <div
         className="relative z-20 flex flex-col items-center text-center select-none"
-        style={{ marginTop: "-8vh" }}
+        style={{ gap: 0 }}
       >
-        {/* SELLIXA — slides up first */}
+        {/* SELLIXA */}
         <h1
           style={{
             fontWeight: 100,
@@ -73,7 +110,7 @@ export default function Hero() {
           SELLIXA
         </h1>
 
-        {/* Creator Sprint 2027 — slides up slightly after */}
+        {/* Creator Sprint 2027 */}
         <p
           style={{
             fontWeight: 300,
@@ -81,7 +118,7 @@ export default function Hero() {
             fontSize: "clamp(0.75rem, 2vw, 1.2rem)",
             color: "#d4af37",
             textTransform: "uppercase",
-            marginTop: "clamp(8px, 1.5vw, 20px)",
+            marginTop: "clamp(8px, 1.5vw, 18px)",
             textShadow: "0 0 24px rgba(0,0,0,1), 0 2px 16px rgba(0,0,0,1)",
             opacity: mounted ? 1 : 0,
             transform: mounted ? "translateY(0)" : "translateY(28px)",
@@ -90,6 +127,99 @@ export default function Hero() {
         >
           Creator Sprint&nbsp;2027
         </p>
+
+        {/* ── COUNTDOWN ── */}
+        <div
+          style={{
+            marginTop: "clamp(28px, 5vw, 52px)",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: "14px",
+            opacity: mounted ? 1 : 0,
+            transform: mounted ? "translateY(0)" : "translateY(24px)",
+            transition: "opacity 0.8s ease 0.52s, transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.52s",
+          }}
+        >
+          {/* Label */}
+          {time.over ? (
+            <p style={{
+              color: "rgba(255,255,255,0.45)",
+              fontSize: "0.65rem",
+              fontWeight: 300,
+              letterSpacing: "0.28em",
+              textTransform: "uppercase",
+            }}>
+              Applications closed
+            </p>
+          ) : (
+            <p style={{
+              color: "rgba(255,255,255,0.4)",
+              fontSize: "0.62rem",
+              fontWeight: 300,
+              letterSpacing: "0.28em",
+              textTransform: "uppercase",
+            }}>
+              Applications close in
+            </p>
+          )}
+
+          {/* Boxes */}
+          {!time.over && (
+            <div style={{ display: "flex", alignItems: "flex-end", gap: "clamp(8px,2vw,18px)" }}>
+              {units.map(({ value, label }) => (
+                <div
+                  key={label}
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: "5px",
+                  }}
+                >
+                  {/* Number */}
+                  <div
+                    style={{
+                      minWidth: "clamp(52px, 8vw, 80px)",
+                      padding: "10px 6px 8px",
+                      background: "rgba(255,255,255,0.04)",
+                      border: "1px solid rgba(212,175,55,0.2)",
+                      borderRadius: "10px",
+                      backdropFilter: "blur(8px)",
+                      textAlign: "center",
+                      lineHeight: 1,
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontWeight: 100,
+                        fontSize: "clamp(1.8rem, 5vw, 3.2rem)",
+                        color: "#ffffff",
+                        letterSpacing: "-0.02em",
+                        fontVariantNumeric: "tabular-nums",
+                        display: "block",
+                      }}
+                    >
+                      {pad(value)}
+                    </span>
+                  </div>
+                  {/* Label */}
+                  <span
+                    style={{
+                      color: "rgba(212,175,55,0.65)",
+                      fontSize: "0.55rem",
+                      fontWeight: 400,
+                      letterSpacing: "0.22em",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    {label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
