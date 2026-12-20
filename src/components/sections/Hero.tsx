@@ -128,93 +128,6 @@ export default function Hero() {
           Creator Sprint&nbsp;2027
         </p>
 
-        {/* ── BUTTONS ── */}
-        <div
-          style={{
-            marginTop: "clamp(24px, 4vw, 44px)",
-            display: "flex",
-            alignItems: "center",
-            gap: "clamp(10px, 2vw, 16px)",
-            flexWrap: "wrap",
-            justifyContent: "center",
-            opacity: mounted ? 1 : 0,
-            transform: mounted ? "translateY(0)" : "translateY(20px)",
-            transition: "opacity 0.8s ease 0.68s, transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.68s",
-          }}
-        >
-          {/* Apply Now */}
-          <button
-            onClick={() => {
-              if (!SITE.applyUrl && process.env.NODE_ENV === "development")
-                console.warn("[Dev] NEXT_PUBLIC_APPLY_URL is not set");
-              if (SITE.applyUrl) window.open(SITE.applyUrl, "_blank");
-            }}
-            style={{
-              padding: "clamp(10px,1.5vw,14px) clamp(28px,4vw,48px)",
-              background: "#d4af37",
-              color: "#0a0a0a",
-              fontSize: "clamp(0.7rem, 1.2vw, 0.85rem)",
-              fontWeight: 700,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              borderRadius: "10px",
-              border: "none",
-              cursor: "pointer",
-              boxShadow: "0 0 28px rgba(212,175,55,0.45)",
-              transition: "background 0.15s, box-shadow 0.15s, transform 0.15s",
-            }}
-            onMouseEnter={(e) => {
-              const el = e.currentTarget as HTMLElement;
-              el.style.background = "#f4cf57";
-              el.style.boxShadow = "0 0 44px rgba(212,175,55,0.7)";
-              el.style.transform = "scale(1.05)";
-            }}
-            onMouseLeave={(e) => {
-              const el = e.currentTarget as HTMLElement;
-              el.style.background = "#d4af37";
-              el.style.boxShadow = "0 0 28px rgba(212,175,55,0.45)";
-              el.style.transform = "scale(1)";
-            }}
-          >
-            Apply Now →
-          </button>
-
-          {/* Read More */}
-          <button
-            onClick={() => document.querySelector("#pitch")?.scrollIntoView({ behavior: "smooth" })}
-            style={{
-              padding: "clamp(10px,1.5vw,14px) clamp(28px,4vw,48px)",
-              background: "transparent",
-              color: "rgba(255,255,255,0.85)",
-              fontSize: "clamp(0.7rem, 1.2vw, 0.85rem)",
-              fontWeight: 400,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              borderRadius: "10px",
-              border: "1px solid rgba(255,255,255,0.25)",
-              cursor: "pointer",
-              backdropFilter: "blur(8px)",
-              transition: "border-color 0.15s, color 0.15s, transform 0.15s, background 0.15s",
-            }}
-            onMouseEnter={(e) => {
-              const el = e.currentTarget as HTMLElement;
-              el.style.borderColor = "rgba(212,175,55,0.6)";
-              el.style.color = "#ffffff";
-              el.style.background = "rgba(212,175,55,0.07)";
-              el.style.transform = "scale(1.05)";
-            }}
-            onMouseLeave={(e) => {
-              const el = e.currentTarget as HTMLElement;
-              el.style.borderColor = "rgba(255,255,255,0.25)";
-              el.style.color = "rgba(255,255,255,0.85)";
-              el.style.background = "transparent";
-              el.style.transform = "scale(1)";
-            }}
-          >
-            Read More
-          </button>
-        </div>
-
         {/* ── COUNTDOWN ── */}
         <div
           style={{
@@ -326,6 +239,93 @@ export default function Hero() {
               ))}
             </div>
           )}
+        </div>
+
+        {/* ── BUTTONS ── */}
+        <div
+          style={{
+            marginTop: "clamp(20px, 3.5vw, 36px)",
+            display: "flex",
+            alignItems: "center",
+            gap: "clamp(10px, 2vw, 16px)",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            opacity: mounted ? 1 : 0,
+            transform: mounted ? "translateY(0)" : "translateY(20px)",
+            transition: "opacity 0.8s ease 0.78s, transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.78s",
+          }}
+        >
+          {/* Apply Now */}
+          <button
+            onClick={() => {
+              if (!SITE.applyUrl && process.env.NODE_ENV === "development")
+                console.warn("[Dev] NEXT_PUBLIC_APPLY_URL is not set");
+              if (SITE.applyUrl) window.open(SITE.applyUrl, "_blank");
+            }}
+            style={{
+              padding: "clamp(10px,1.5vw,14px) clamp(28px,4vw,48px)",
+              background: "#d4af37",
+              color: "#0a0a0a",
+              fontSize: "clamp(0.7rem, 1.2vw, 0.85rem)",
+              fontWeight: 700,
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+              borderRadius: "10px",
+              border: "none",
+              cursor: "pointer",
+              boxShadow: "0 0 28px rgba(212,175,55,0.45)",
+              transition: "background 0.15s, box-shadow 0.15s, transform 0.15s",
+            }}
+            onMouseEnter={(e) => {
+              const el = e.currentTarget as HTMLElement;
+              el.style.background = "#f4cf57";
+              el.style.boxShadow = "0 0 44px rgba(212,175,55,0.7)";
+              el.style.transform = "scale(1.05)";
+            }}
+            onMouseLeave={(e) => {
+              const el = e.currentTarget as HTMLElement;
+              el.style.background = "#d4af37";
+              el.style.boxShadow = "0 0 28px rgba(212,175,55,0.45)";
+              el.style.transform = "scale(1)";
+            }}
+          >
+            Apply Now →
+          </button>
+
+          {/* Read More */}
+          <button
+            onClick={() => document.querySelector("#pitch")?.scrollIntoView({ behavior: "smooth" })}
+            style={{
+              padding: "clamp(10px,1.5vw,14px) clamp(28px,4vw,48px)",
+              background: "transparent",
+              color: "rgba(255,255,255,0.85)",
+              fontSize: "clamp(0.7rem, 1.2vw, 0.85rem)",
+              fontWeight: 400,
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+              borderRadius: "10px",
+              border: "1px solid rgba(255,255,255,0.25)",
+              cursor: "pointer",
+              backdropFilter: "blur(8px)",
+              transition: "border-color 0.15s, color 0.15s, transform 0.15s, background 0.15s",
+            }}
+            onMouseEnter={(e) => {
+              const el = e.currentTarget as HTMLElement;
+              el.style.borderColor = "rgba(212,175,55,0.6)";
+              el.style.color = "#ffffff";
+              el.style.background = "rgba(212,175,55,0.07)";
+              el.style.transform = "scale(1.05)";
+            }}
+            onMouseLeave={(e) => {
+              const el = e.currentTarget as HTMLElement;
+              el.style.borderColor = "rgba(255,255,255,0.25)";
+              el.style.color = "rgba(255,255,255,0.85)";
+              el.style.background = "transparent";
+              el.style.transform = "scale(1)";
+            }}
+          >
+            Read More
+          </button>
         </div>
       </div>
     </section>
