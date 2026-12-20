@@ -90,14 +90,13 @@ export default function Hero() {
       {/* Content */}
       <div
         className="relative z-20 flex flex-col items-center text-center select-none"
-        style={{ gap: 0 }}
+        style={{ gap: 0, marginTop: "12vh" }}
       >
         {/* SELLIXA */}
         <h1
           style={{
-            fontFamily: "var(--font-display), serif",
-            fontWeight: 300,
-            letterSpacing: "0.22em",
+            fontWeight: 100,
+            letterSpacing: "0.18em",
             color: "#ffffff",
             fontSize: "clamp(5rem, 18vw, 16rem)",
             lineHeight: 1,
