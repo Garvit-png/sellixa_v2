@@ -223,12 +223,13 @@ export default function Hero() {
                   {i < units.length - 1 && (
                     <span
                       style={{
-                        color: "rgba(212,175,55,0.5)",
+                        color: "rgba(255,255,255,0.9)",
                         fontSize: "clamp(1.4rem, 3.5vw, 2.4rem)",
-                        fontWeight: 100,
+                        fontWeight: 300,
                         lineHeight: 1,
                         marginBottom: "22px",
                         userSelect: "none",
+                        textShadow: "0 0 20px rgba(212,175,55,0.8), 0 0 8px rgba(212,175,55,0.6)",
                       }}
                     >
                       :
