@@ -144,7 +144,7 @@ export default function Hero() {
           {/* Label */}
           {time.over ? (
             <p style={{
-              color: "rgba(255,255,255,0.45)",
+              color: "rgba(255,255,255,0.7)",
               fontSize: "0.65rem",
               fontWeight: 300,
               letterSpacing: "0.28em",
@@ -154,11 +154,12 @@ export default function Hero() {
             </p>
           ) : (
             <p style={{
-              color: "rgba(255,255,255,0.4)",
-              fontSize: "0.62rem",
-              fontWeight: 300,
+              color: "rgba(255,255,255,0.75)",
+              fontSize: "0.65rem",
+              fontWeight: 400,
               letterSpacing: "0.28em",
               textTransform: "uppercase",
+              textShadow: "0 0 20px rgba(0,0,0,1)",
             }}>
               Applications close in
             </p>
@@ -182,22 +183,24 @@ export default function Hero() {
                     style={{
                       minWidth: "clamp(52px, 8vw, 80px)",
                       padding: "10px 6px 8px",
-                      background: "rgba(255,255,255,0.04)",
-                      border: "1px solid rgba(212,175,55,0.2)",
+                      background: "rgba(10,10,10,0.6)",
+                      border: "1px solid rgba(212,175,55,0.5)",
                       borderRadius: "10px",
-                      backdropFilter: "blur(8px)",
+                      backdropFilter: "blur(12px)",
                       textAlign: "center",
                       lineHeight: 1,
+                      boxShadow: "0 0 18px rgba(212,175,55,0.1), inset 0 1px 0 rgba(255,255,255,0.05)",
                     }}
                   >
                     <span
                       style={{
-                        fontWeight: 100,
+                        fontWeight: 200,
                         fontSize: "clamp(1.8rem, 5vw, 3.2rem)",
                         color: "#ffffff",
                         letterSpacing: "-0.02em",
                         fontVariantNumeric: "tabular-nums",
                         display: "block",
+                        textShadow: "0 0 30px rgba(212,175,55,0.4)",
                       }}
                     >
                       {pad(value)}
@@ -206,11 +209,12 @@ export default function Hero() {
                   {/* Label */}
                   <span
                     style={{
-                      color: "rgba(212,175,55,0.65)",
+                      color: "rgba(212,175,55,0.9)",
                       fontSize: "0.55rem",
-                      fontWeight: 400,
+                      fontWeight: 500,
                       letterSpacing: "0.22em",
                       textTransform: "uppercase",
+                      textShadow: "0 0 12px rgba(0,0,0,1)",
                     }}
                   >
                     {label}
