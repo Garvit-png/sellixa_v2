@@ -33,22 +33,37 @@ export default function Hero() {
         />
       </div>
 
-      {/* Subtle top-to-mid darkening so text breathes */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-b from-[#0a0a0a]/70 via-[#0a0a0a]/10 to-[#0a0a0a]/60 pointer-events-none" />
+      {/* Overlay — dark center where text sits, waves visible at edges/bottom */}
+      <div className="absolute inset-0 z-10 pointer-events-none"
+        style={{
+          background: "radial-gradient(ellipse 70% 50% at 50% 38%, rgba(10,10,10,0.75) 0%, rgba(10,10,10,0.3) 60%, transparent 100%)"
+        }}
+      />
 
-      {/* Text — centered, clean, minimal */}
-      <div className="relative z-20 flex flex-col items-center text-center select-none">
+      {/* Text */}
+      <div className="relative z-20 flex flex-col items-center text-center select-none -mt-[20vh]">
         <h1
-          className="text-[clamp(5rem,18vw,16rem)] font-thin tracking-[0.15em] text-white leading-none uppercase"
-          style={{ fontWeight: 100, letterSpacing: "0.18em" }}
+          className="text-[clamp(5rem,18vw,16rem)] leading-none uppercase"
+          style={{
+            fontWeight: 100,
+            letterSpacing: "0.18em",
+            color: "#ffffff",
+            textShadow: "0 0 80px rgba(0,0,0,0.9), 0 2px 40px rgba(0,0,0,0.95)",
+          }}
         >
           SELLIXA
         </h1>
         <p
-          className="text-[clamp(0.75rem,2vw,1.25rem)] font-light tracking-[0.3em] text-[#d4af37]/80 uppercase mt-3"
-          style={{ fontWeight: 300 }}
+          className="uppercase mt-4"
+          style={{
+            fontWeight: 300,
+            letterSpacing: "0.35em",
+            fontSize: "clamp(0.8rem, 2vw, 1.25rem)",
+            color: "#d4af37",
+            textShadow: "0 0 30px rgba(0,0,0,1), 0 2px 20px rgba(0,0,0,1)",
+          }}
         >
-          Creator Sprint 2027
+          Creator Sprint&nbsp;2027
         </p>
       </div>
     </section>
