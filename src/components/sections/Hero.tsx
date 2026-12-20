@@ -168,57 +168,72 @@ export default function Hero() {
           {/* Boxes */}
           {!time.over && (
             <div style={{ display: "flex", alignItems: "flex-end", gap: "clamp(8px,2vw,18px)" }}>
-              {units.map(({ value, label }) => (
-                <div
-                  key={label}
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    gap: "5px",
-                  }}
-                >
-                  {/* Number */}
+              {units.map(({ value, label }, i) => (
+                <div key={label} style={{ display: "flex", alignItems: "flex-end", gap: "clamp(8px,2vw,18px)" }}>
                   <div
                     style={{
-                      minWidth: "clamp(52px, 8vw, 80px)",
-                      padding: "10px 6px 8px",
-                      background: "rgba(10,10,10,0.6)",
-                      border: "1px solid rgba(212,175,55,0.5)",
-                      borderRadius: "10px",
-                      backdropFilter: "blur(12px)",
-                      textAlign: "center",
-                      lineHeight: 1,
-                      boxShadow: "0 0 18px rgba(212,175,55,0.1), inset 0 1px 0 rgba(255,255,255,0.05)",
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      gap: "5px",
                     }}
                   >
-                    <span
+                    <div
                       style={{
-                        fontWeight: 200,
-                        fontSize: "clamp(1.8rem, 5vw, 3.2rem)",
-                        color: "#ffffff",
-                        letterSpacing: "-0.02em",
-                        fontVariantNumeric: "tabular-nums",
-                        display: "block",
-                        textShadow: "0 0 30px rgba(212,175,55,0.4)",
+                        minWidth: "clamp(52px, 8vw, 80px)",
+                        padding: "10px 6px 8px",
+                        background: "rgba(10,10,10,0.6)",
+                        border: "1px solid rgba(212,175,55,0.5)",
+                        borderRadius: "10px",
+                        backdropFilter: "blur(12px)",
+                        textAlign: "center",
+                        lineHeight: 1,
+                        boxShadow: "0 0 18px rgba(212,175,55,0.1), inset 0 1px 0 rgba(255,255,255,0.05)",
                       }}
                     >
-                      {pad(value)}
+                      <span
+                        style={{
+                          fontWeight: 200,
+                          fontSize: "clamp(1.8rem, 5vw, 3.2rem)",
+                          color: "#ffffff",
+                          letterSpacing: "-0.02em",
+                          fontVariantNumeric: "tabular-nums",
+                          display: "block",
+                          textShadow: "0 0 30px rgba(212,175,55,0.4)",
+                        }}
+                      >
+                        {pad(value)}
+                      </span>
+                    </div>
+                    <span
+                      style={{
+                        color: "rgba(212,175,55,0.9)",
+                        fontSize: "0.55rem",
+                        fontWeight: 500,
+                        letterSpacing: "0.22em",
+                        textTransform: "uppercase",
+                        textShadow: "0 0 12px rgba(0,0,0,1)",
+                      }}
+                    >
+                      {label}
                     </span>
                   </div>
-                  {/* Label */}
-                  <span
-                    style={{
-                      color: "rgba(212,175,55,0.9)",
-                      fontSize: "0.55rem",
-                      fontWeight: 500,
-                      letterSpacing: "0.22em",
-                      textTransform: "uppercase",
-                      textShadow: "0 0 12px rgba(0,0,0,1)",
-                    }}
-                  >
-                    {label}
-                  </span>
+
+                  {/* Colon separator — not after last item */}
+                  {i < units.length - 1 && (
+                    <span
+                      style={{
+                        color: "rgba(212,175,55,0.5)",
+                        fontSize: "clamp(1.4rem, 3.5vw, 2.4rem)",
+                        fontWeight: 100,
+                        lineHeight: 1,
+                        marginBottom: "22px",
+                        userSelect: "none",
+                      }}
+                    >
+                      :
+                    </span>
+                  )}
                 </div>
               ))}
             </div>
