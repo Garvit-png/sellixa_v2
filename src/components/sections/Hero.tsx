@@ -123,10 +123,19 @@ export default function Hero() {
             opacity: mounted ? 1 : 0,
             transform: mounted ? "translateY(0)" : "translateY(28px)",
             transition: "opacity 0.8s ease 0.32s, transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.32s",
+            animation: mounted ? "subtitlePulse 2.8s ease-in-out infinite" : "none",
           }}
         >
           Creator Sprint&nbsp;2027
         </p>
+
+        <style>{`
+          @keyframes subtitlePulse {
+            0%   { color: #d4af37; text-shadow: 0 0 24px rgba(0,0,0,1), 0 2px 16px rgba(0,0,0,1), 0 0 0px rgba(212,175,55,0); }
+            50%  { color: #fff8dc; text-shadow: 0 0 24px rgba(0,0,0,1), 0 2px 16px rgba(0,0,0,1), 0 0 28px rgba(212,175,55,0.9), 0 0 60px rgba(212,175,55,0.4); }
+            100% { color: #d4af37; text-shadow: 0 0 24px rgba(0,0,0,1), 0 2px 16px rgba(0,0,0,1), 0 0 0px rgba(212,175,55,0); }
+          }
+        `}</style>
 
         {/* ── COUNTDOWN ── */}
         <div
