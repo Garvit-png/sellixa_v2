@@ -1,0 +1,62 @@
+$ next dev
+ ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /Users/garvit/package-lock.json as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * /Users/garvit/sellixa_v2/pnpm-lock.yaml
+
+   ▲ Next.js 15.5.31
+   - Local:        http://localhost:3000
+   - Network:      http://10.7.31.14:3000
+
+ ✓ Starting...
+ ✓ Ready in 1013ms
+ ○ Compiling / ...
+ ✓ Compiled / in 1881ms (565 modules)
+ ✓ Compiled in 65ms (230 modules)
+ GET / 200 in 2070ms
+ ✓ Compiled in 141ms (230 modules)
+ GET / 200 in 29ms
+ ✓ Compiled in 115ms (230 modules)
+ GET / 200 in 42ms
+ ⨯ ./src/app/page.tsx:1:1
+Module not found: Can't resolve '@/components/sections/Hero'
+> 1 | import Hero from "@/components/sections/Hero";
+    | ^
+  2 |
+  3 | export default function Home() {
+  4 |   return (
+
+https://nextjs.org/docs/messages/module-not-found
+ ⨯ ./src/app/page.tsx:1:1
+Module not found: Can't resolve '@/components/sections/Hero'
+> 1 | import Hero from "@/components/sections/Hero";
+    | ^
+  2 |
+  3 | export default function Home() {
+  4 |   return (
+
+https://nextjs.org/docs/messages/module-not-found
+ ○ Compiling /_error ...
+ GET / 500 in 1453ms
+ GET / 500 in 4ms
+ GET / 500 in 4ms
+ GET / 500 in 4ms
+ ⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ ⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET / 500 in 39ms
+ ✓ Compiled /_error in 372ms (938 modules)
+ ✓ Compiled (924 modules)
+ GET / 200 in 402ms
+ ✓ Compiled in 203ms (938 modules)
+ GET / 200 in 19ms
+ ⚠ Found a change in next.config.ts. Restarting the server to apply the changes...
+   ▲ Next.js 15.5.31
+   - Local:        http://localhost:3000
+   - Network:      http://10.7.31.14:3000
+   - Experiments (use with caution):
+     · outputFileTracingRoot: "/Users/garvit/sellixa_v2"
+
+ ✓ Starting...
+ ✓ Ready in 1332ms
