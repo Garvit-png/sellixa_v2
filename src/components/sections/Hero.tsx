@@ -95,8 +95,9 @@ export default function Hero() {
         {/* SELLIXA */}
         <h1
           style={{
-            fontWeight: 100,
-            letterSpacing: "0.18em",
+            fontFamily: "var(--font-display), serif",
+            fontWeight: 300,
+            letterSpacing: "0.22em",
             color: "#ffffff",
             fontSize: "clamp(5rem, 18vw, 16rem)",
             lineHeight: 1,
@@ -123,36 +124,10 @@ export default function Hero() {
             opacity: mounted ? 1 : 0,
             transform: mounted ? "translateY(0)" : "translateY(28px)",
             transition: "opacity 0.8s ease 0.32s, transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.32s",
-            animation: mounted ? "subtitlePulse 2s ease-in-out infinite" : "none",
           }}
         >
           Creator Sprint&nbsp;2027
         </p>
-
-        <style>{`
-          @keyframes subtitlePulse {
-            0%   { 
-              color: #d4af37; 
-              text-shadow: 0 0 24px rgba(0,0,0,1), 0 2px 16px rgba(0,0,0,1), 0 0 0px rgba(212,175,55,0);
-              opacity: 0.7;
-            }
-            50%  { 
-              color: #ffffff; 
-              text-shadow: 
-                0 0 10px rgba(255,255,255,1),
-                0 0 30px rgba(212,175,55,1),
-                0 0 60px rgba(212,175,55,0.9),
-                0 0 100px rgba(212,175,55,0.6),
-                0 0 160px rgba(212,175,55,0.3);
-              opacity: 1;
-            }
-            100% { 
-              color: #d4af37; 
-              text-shadow: 0 0 24px rgba(0,0,0,1), 0 2px 16px rgba(0,0,0,1), 0 0 0px rgba(212,175,55,0);
-              opacity: 0.7;
-            }
-          }
-        `}</style>
 
         {/* ── COUNTDOWN ── */}
         <div
