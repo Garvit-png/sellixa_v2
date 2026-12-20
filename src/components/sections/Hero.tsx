@@ -60,20 +60,20 @@ export default function Hero() {
         <Heatwave
           colors={["#1a0a2e", "#d4af37", "#b8860b", "#0a0a0a", "#2d1b00", "#d4af37"]}
           source="bottom"
-          spacing={1.1}
-          spread={1.4}
-          heat={1.3}
-          speed={0.7}
-          fill={0.18}
-          haze={0.4}
-          shimmer={0.3}
+          spacing={1.4}
+          spread={0.7}
+          heat={0.9}
+          speed={0.6}
+          fill={0.08}
+          haze={0.15}
+          shimmer={0.1}
           grain={0.18}
           fade={0}
-          opacity={0.85}
+          opacity={0.9}
           mouseInteraction
           clickWave
           intro
-          mouseStrength={1.2}
+          mouseStrength={1.0}
           style={{ width: "100%", height: "100%" }}
         />
       </div>
