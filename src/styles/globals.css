@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Base colors - Dark theme */
+    --color-background: #0a0a0a;
+    --color-surface: #1a1a1a;
+    --color-surface-hover: #2a2a2a;
+
+    /* Gold accent */
+    --color-gold: #d4af37;
+    --color-gold-light: #f4cf57;
+    --color-gold-dark: #b4941f;
+
+    /* Text colors */
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #a0a0a0;
+    --color-text-muted: #707070;
+
+    /* Semantic colors */
+    --color-success: #10b981;
+    --color-error: #ef4444;
+    --color-warning: #f59e0b;
+
+    /* Borders */
+    --color-border: #2a2a2a;
+    --color-border-hover: #3a3a3a;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-text-primary antialiased;
+  }
+
+  /* Focus visible styles for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-background;
+  }
+
+  /* Headings */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold leading-tight;
+  }
+}
+
+@layer utilities {
+  /* Safe area insets for mobile notches */
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-left {
+    padding-left: env(safe-area-inset-left);
+  }
+
+  .safe-right {
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Scroll snap for horizontal scrolling */
+  .snap-x-container {
+    @apply overflow-x-scroll snap-x snap-mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .snap-x-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .snap-item {
+    @apply snap-center;
+  }
+
+  /* Container with consistent padding */
+  .container-padding {
+    @apply px-4 md:px-6 lg:px-8;
+  }
+}
