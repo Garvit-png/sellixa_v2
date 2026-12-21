@@ -1,105 +1,220 @@
 "use client";
 
-const OUTCOMES = [
-  { icon: "💸", title: "Get paid for brand deals", desc: "Real money from real brands. Top creators get connected to live partnerships." },
-  { icon: "📲", title: "Build a creator habit", desc: "Ship content every day for 45 days. Consistency is the skill nobody teaches." },
-  { icon: "🎙️", title: "Learn from pros", desc: "6 masterclasses with industry creators who've built audiences from zero." },
-  { icon: "🏆", title: "Win ranks & loot", desc: "Heist-themed leaderboard refreshes weekly. Compete, earn merch, flex it." },
-  { icon: "🤝", title: "Join a creator circle", desc: "50 Rishihood creators, one cohort, lifelong community and collabs." },
-  { icon: "📜", title: "Walk away with a certificate", desc: "Physical + digital certificate. Proof that you shipped for 45 straight days." },
+import { useEffect, useRef } from "react";
+import "./MagicBento.css";
+
+// Spotlight follows cursor within card
+function useSpotlight() {
+  return {
+    onMouseMove: (e: React.MouseEvent<HTMLDivElement>) => {
+      const el = e.currentTarget;
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty("--x", `${((e.clientX - rect.left) / rect.width) * 100}%`);
+      el.style.setProperty("--y", `${((e.clientY - rect.top) / rect.height) * 100}%`);
+    },
+  };
+}
+
+const SPARK_BARS = [30, 45, 38, 60, 52, 78, 68, 92];
+
+function SparkBars() {
+  const peak = Math.max(...SPARK_BARS);
+  return (
+    <div className="mb-bars">
+      {SPARK_BARS.map((h, i) => (
+        <div
+          key={i}
+          className="mb-bar"
+          data-peak={h === peak ? "" : undefined}
+          style={{ height: `${h}%`, animationDelay: `${i * 60}ms` }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function BrandFlow() {
+  return (
+    <div className="mb-flow">
+      <div className="mb-flow-row" data-live>
+        <span className="mb-flow-dot" />
+        <span className="mb-flow-text">You ship daily → ranks climb</span>
+      </div>
+      <div className="mb-flow-row" data-live>
+        <span className="mb-flow-dot" />
+        <span className="mb-flow-text">Top 10 get media kit built</span>
+      </div>
+      <div className="mb-flow-row" data-live>
+        <span className="mb-flow-dot" />
+        <span className="mb-flow-text">Sellixa pitches you to brands</span>
+      </div>
+    </div>
+  );
+}
+
+type CardVisual = "bars" | "flow" | "badge" | "stat" | null;
+
+interface BentoItem {
+  icon: string;
+  title: string;
+  desc: string;
+  colSpan?: number;
+  rowSpan?: number;
+  visual?: CardVisual;
+  statValue?: string;
+  statLabel?: string;
+}
+
+const ITEMS: BentoItem[] = [
+  {
+    icon: "💸",
+    title: "Get paid for brand deals",
+    desc: "Real money from real brands. Sellixa connects top Sprint creators directly with live partnerships.",
+    colSpan: 2,
+    rowSpan: 2,
+    visual: "flow",
+  },
+  {
+    icon: "📲",
+    title: "Build a daily creator habit",
+    desc: "Consistency is the skill nobody teaches. You'll ship 45 days straight.",
+    visual: "stat",
+    statValue: "45",
+    statLabel: "days of shipping",
+  },
+  {
+    icon: "📈",
+    title: "Watch your growth curve",
+    desc: "Daily analytics reviews. See what works, double down.",
+    visual: "bars",
+  },
+  {
+    icon: "🎙️",
+    title: "Learn from working creators",
+    desc: "6 live masterclasses with creators who've built real audiences from zero.",
+    visual: "stat",
+    statValue: "6",
+    statLabel: "live masterclasses",
+  },
+  {
+    icon: "🏆",
+    title: "Win ranks and loot",
+    desc: "Heist-themed leaderboard refreshes weekly. Compete, earn merch, flex it.",
+    visual: "stat",
+    statValue: "4",
+    statLabel: "rank tiers",
+  },
+  {
+    icon: "🤝",
+    title: "Join a creator circle",
+    desc: "50 Rishihood creators, one cohort, lifelong community and collabs.",
+    visual: "stat",
+    statValue: "50",
+    statLabel: "creators, one cohort",
+  },
+  {
+    icon: "📜",
+    title: "Walk away certified",
+    desc: "Physical + digital certificate. Proof you shipped for 45 straight days.",
+    colSpan: 2,
+    visual: "badge",
+  },
 ];
 
 export default function Pitch() {
-  return (
-    <section id="pitch" style={{ background: "#0a0a0a", padding: "96px 0 80px" }}>
-      <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
+  const gridRef = useRef<HTMLDivElement>(null);
+  const spot = useSpotlight();
 
-        {/* Heading */}
-        <div style={{ textAlign: "center", marginBottom: "64px" }}>
+  // Staggered entrance via IntersectionObserver
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const cells = Array.from(grid.querySelectorAll<HTMLElement>(".mb-cell"));
+    cells.forEach((cell, i) => cell.style.setProperty("--d", `${i * 90}ms`));
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        cells.forEach((cell) => cell.setAttribute("data-in", ""));
+        io.disconnect();
+      },
+      { threshold: 0.2 }
+    );
+    io.observe(grid);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <section id="pitch" style={{ background: "#0a0a0a", padding: "110px 0 90px" }}>
+      <div style={{ maxWidth: "1160px", margin: "0 auto", padding: "0 24px" }}>
+
+        {/* Heading — the payoff line lives in the reveal section, here it's the supporting frame */}
+        <div style={{ textAlign: "center", marginBottom: "72px" }}>
+          <p style={{
+            color: "rgba(212,175,55,0.7)",
+            fontSize: "0.65rem",
+            fontWeight: 500,
+            letterSpacing: "0.3em",
+            textTransform: "uppercase",
+            marginBottom: "18px",
+          }}>
+            The Pitch
+          </p>
           <h2 style={{
             color: "#ffffff",
-            fontSize: "clamp(2.2rem, 6vw, 5rem)",
+            fontSize: "clamp(1.7rem, 4vw, 3.2rem)",
             fontWeight: 100,
-            letterSpacing: "0.04em",
-            lineHeight: 1.1,
+            letterSpacing: "0.02em",
+            lineHeight: 1.15,
           }}>
-            Everyone scrolls.
-            <br />
-            <span style={{ color: "#d4af37" }}>A few get paid.</span>
+            Six outcomes, one Sprint.
           </h2>
           <p style={{
-            color: "rgba(255,255,255,0.45)",
-            fontSize: "clamp(0.85rem, 1.5vw, 1.05rem)",
+            color: "rgba(255,255,255,0.4)",
+            fontSize: "clamp(0.9rem, 1.4vw, 1rem)",
             fontWeight: 300,
-            marginTop: "20px",
-            letterSpacing: "0.04em",
+            marginTop: "16px",
+            letterSpacing: "0.03em",
           }}>
             45 days to go from casual scroller to working creator.
           </p>
         </div>
 
-        {/* Outcome cards */}
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-          gap: "16px",
-        }}>
-          {OUTCOMES.map((o) => (
+        {/* Bento grid */}
+        <div ref={gridRef} className="mb-grid" style={{ gridAutoRows: "minmax(190px, auto)" }}>
+          {ITEMS.map((item) => (
             <div
-              key={o.title}
+              key={item.title}
+              className="mb-cell"
               style={{
-                background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.08)",
-                borderRadius: "16px",
-                padding: "32px 28px",
-                transition: "border-color 0.2s, background 0.2s, transform 0.2s",
-                cursor: "default",
-              }}
-              onMouseEnter={(e) => {
-                const el = e.currentTarget as HTMLElement;
-                el.style.borderColor = "rgba(212,175,55,0.35)";
-                el.style.background = "rgba(212,175,55,0.04)";
-                el.style.transform = "translateY(-4px)";
-              }}
-              onMouseLeave={(e) => {
-                const el = e.currentTarget as HTMLElement;
-                el.style.borderColor = "rgba(255,255,255,0.08)";
-                el.style.background = "rgba(255,255,255,0.03)";
-                el.style.transform = "translateY(0)";
+                gridColumn: `span ${item.colSpan ?? 1}`,
+                gridRow: `span ${item.rowSpan ?? 1}`,
               }}
             >
-              <div style={{ fontSize: "2rem", marginBottom: "16px" }}>{o.icon}</div>
-              <h3 style={{ color: "#ffffff", fontSize: "1.05rem", fontWeight: 500, marginBottom: "10px", letterSpacing: "0.02em" }}>
-                {o.title}
-              </h3>
-              <p style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.88rem", fontWeight: 300, lineHeight: 1.65 }}>
-                {o.desc}
-              </p>
+              <div className="mb-card" {...spot} tabIndex={0}>
+                <div className="mb-arc" aria-hidden="true" />
+                <div className="mb-content">
+                  <div className="mb-icon" aria-hidden="true">{item.icon}</div>
+                  <div className="mb-text">
+                    <h3 className="mb-title">{item.title}</h3>
+                    <p className="mb-desc">{item.desc}</p>
+
+                    {item.visual === "stat" && (
+                      <div className="mb-stat">
+                        <span className="mb-stat-value">{item.statValue}</span>
+                        <span className="mb-stat-label">{item.statLabel}</span>
+                      </div>
+                    )}
+                    {item.visual === "bars" && <SparkBars />}
+                    {item.visual === "flow" && <BrandFlow />}
+                    {item.visual === "badge" && (
+                      <span className="mb-badge">✓ Verified completion</span>
+                    )}
+                  </div>
+                </div>
+              </div>
             </div>
           ))}
-        </div>
-
-        {/* Brand deal callout */}
-        <div style={{
-          marginTop: "40px",
-          border: "1px solid rgba(212,175,55,0.3)",
-          borderRadius: "16px",
-          padding: "32px 36px",
-          background: "rgba(212,175,55,0.04)",
-          display: "flex",
-          alignItems: "center",
-          gap: "20px",
-          flexWrap: "wrap",
-        }}>
-          <span style={{ fontSize: "2rem" }}>🎯</span>
-          <div>
-            <p style={{ color: "#d4af37", fontSize: "1rem", fontWeight: 500, letterSpacing: "0.04em" }}>
-              Top creators get real brand deals.
-            </p>
-            <p style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.85rem", fontWeight: 300, marginTop: "6px" }}>
-              Sellixa connects high-performing Sprint creators directly with brands looking for authentic voices.
-            </p>
-          </div>
         </div>
       </div>
     </section>
