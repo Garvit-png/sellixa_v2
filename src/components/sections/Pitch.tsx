@@ -92,11 +92,11 @@ export default function Pitch() {
                   marginBottom: "14px",
                 }} />
                 <p style={{
-                  color: "rgba(255,255,255,0.42)",
-                  fontSize: "0.9rem",
+                  color: "rgba(255,255,255,0.5)",
+                  fontSize: "1.02rem",
                   fontWeight: 300,
-                  lineHeight: 1.7,
-                  maxWidth: "440px",
+                  lineHeight: 1.75,
+                  maxWidth: "460px",
                 }}>
                   {o.desc}
                 </p>
@@ -109,8 +109,8 @@ export default function Pitch() {
       {/* Brand deal line */}
       <div style={{ maxWidth: "1080px", margin: "72px auto 0", padding: "0 24px", textAlign: "center" }}>
         <p style={{
-          color: "rgba(255,255,255,0.35)",
-          fontSize: "0.88rem",
+          color: "rgba(255,255,255,0.45)",
+          fontSize: "1rem",
           fontWeight: 300,
           letterSpacing: "0.02em",
         }}>
