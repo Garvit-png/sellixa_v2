@@ -84,9 +84,10 @@ export default function Circle() {
     <section id="circle" style={{ background: "#0d0d0d", padding: "96px 0 80px" }}>
       <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
 
-        {/* Centre block: 9M+ + subtext only */}
+        {/* Centre block: 9M+ + "combined followers" side by side */}
         <div style={{ textAlign: "center", marginBottom: "16px" }}>
-          <div style={{ width: "clamp(200px, 30vw, 320px)", height: "clamp(90px, 13vw, 160px)", margin: "0 auto" }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: "clamp(12px, 2vw, 24px)", justifyContent: "center" }}>
+            <div style={{ width: "clamp(200px, 30vw, 320px)", height: "clamp(90px, 13vw, 160px)" }}>
             <MetallicPaint
               text="9M+"
               color="#d4af37"
@@ -104,8 +105,17 @@ export default function Circle() {
               fontWeight={700}
             />
           </div>
-          <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "0.9rem", fontWeight: 300, marginTop: "4px" }}>
-            combined followers
+
+          {/* combined followers — right side, big white */}
+          <p style={{
+            color: "#ffffff",
+            fontSize: "clamp(1rem, 2.5vw, 1.8rem)",
+            fontWeight: 200,
+            letterSpacing: "0.01em",
+            lineHeight: 1.3,
+            textAlign: "left",
+          }}>
+            combined<br />followers
           </p>
         </div>
 
