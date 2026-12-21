@@ -37,16 +37,28 @@ export default function Pitch() {
               justifyContent: "space-between",
               height: "100%",
             }}>
-              {/* Top row: index + tag */}
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-                <span style={{
-                  color: "rgba(212,175,55,0.55)",
-                  fontSize: "0.65rem",
-                  fontWeight: 500,
-                  letterSpacing: "0.24em",
-                }}>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+              {/* Big gold number — right side */}
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  right: "clamp(1rem, 3vw, 2.5rem)",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  color: "rgba(212,175,55,0.22)",
+                  fontSize: "clamp(6rem, 14vw, 11rem)",
+                  fontWeight: 100,
+                  letterSpacing: "-0.04em",
+                  lineHeight: 1,
+                  userSelect: "none",
+                  pointerEvents: "none",
+                }}
+              >
+                {String(i + 1).padStart(2, "0")}
+              </span>
+
+              {/* Top row: tag */}
+              <div style={{ display: "flex", justifyContent: "flex-start" }}>
                 <span style={{
                   color: "rgba(255,255,255,0.2)",
                   fontSize: "0.6rem",
@@ -65,12 +77,14 @@ export default function Pitch() {
                 fontWeight: 200,
                 letterSpacing: "0.02em",
                 lineHeight: 1.15,
+                position: "relative",
+                zIndex: 1,
               }}>
                 {o.title}
               </h3>
 
               {/* Bottom: description */}
-              <div>
+              <div style={{ position: "relative", zIndex: 1 }}>
                 <div style={{
                   width: "36px",
                   height: "1px",
