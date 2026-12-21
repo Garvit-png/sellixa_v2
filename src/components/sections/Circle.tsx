@@ -1,6 +1,9 @@
 "use client";
 
 import { CREATORS } from "@/data/creators";
+import dynamic from "next/dynamic";
+
+const MetallicPaint = dynamic(() => import("@/components/ui/MetallicPaint"), { ssr: false });
 
 const NICHE_COLORS: Record<string, string> = {
   "Fitness": "#f97316",
@@ -26,24 +29,41 @@ export default function Circle() {
     <section id="circle" style={{ background: "#0d0d0d", padding: "96px 0 80px" }}>
       <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
 
-        {/* Top row: label + 9M+ */}
+        {/* Top row: label + 9M+ with MetallicPaint */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "16px", marginBottom: "12px" }}>
           <span style={{ color: "#d4af37", fontSize: "0.72rem", fontWeight: 500, letterSpacing: "0.18em", textTransform: "uppercase" }}>
             Who you'll be around
           </span>
           <div style={{ textAlign: "right" }}>
-            <p style={{ color: "#ffffff", fontSize: "clamp(2.4rem, 7vw, 4.5rem)", fontWeight: 100, lineHeight: 1, letterSpacing: "-0.02em" }}>9M+</p>
+            <div style={{ width: "clamp(160px, 22vw, 260px)", height: "clamp(80px, 11vw, 130px)", marginLeft: "auto" }}>
+              <MetallicPaint
+                text="9M+"
+                color="#d4af37"
+                density={2}
+                softness={0.1}
+                dispersion={0.15}
+                distortion={0.07}
+                edgeBend={0.6}
+                angle={70}
+                scale={0.72}
+                speed={0.8}
+                mouseTilt={0.5}
+                intro
+                fontFamily="system-ui, sans-serif"
+                fontWeight={700}
+              />
+            </div>
             <p style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.75rem", fontWeight: 300, marginTop: "2px" }}>combined followers</p>
           </div>
         </div>
 
-        {/* Heading */}
+        {/* Heading — smaller, thinner */}
         <h2 style={{
           color: "#ffffff",
-          fontSize: "clamp(1.8rem, 5vw, 3.8rem)",
-          fontWeight: 700,
+          fontSize: "clamp(1.4rem, 3.5vw, 2.8rem)",
+          fontWeight: 300,
           letterSpacing: "-0.01em",
-          lineHeight: 1.1,
+          lineHeight: 1.15,
           marginBottom: "32px",
         }}>
           Every niche has a seat at the table.
