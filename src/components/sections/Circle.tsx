@@ -84,11 +84,8 @@ export default function Circle() {
     <section id="circle" style={{ background: "#0d0d0d", padding: "96px 0 80px" }}>
       <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
 
-        {/* Centre block: label + 9M+ + subtext */}
+        {/* Centre block: 9M+ + subtext only */}
         <div style={{ textAlign: "center", marginBottom: "16px" }}>
-          <span style={{ color: "#d4af37", fontSize: "0.72rem", fontWeight: 500, letterSpacing: "0.18em", textTransform: "uppercase", display: "block", marginBottom: "8px" }}>
-            Who you'll be around
-          </span>
           <div style={{ width: "clamp(200px, 30vw, 320px)", height: "clamp(90px, 13vw, 160px)", margin: "0 auto" }}>
             <MetallicPaint
               text="9M+"
