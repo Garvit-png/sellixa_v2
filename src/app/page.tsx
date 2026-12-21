@@ -32,19 +32,19 @@ export default function Home() {
         beforeText="Everyone scrolls."
         beforeText2="A few get paid."
         beforeTextColor="#ffffff"
-        beforeTextColor2="#d4af37"
+        beforeTextColor2="rgba(212,175,55,0.7)"
         beforePosition="center"
         afterText="Your 45 days"
         afterText2="start here."
         afterTextColor="#ffffff"
-        afterTextColor2="#d4af37"
+        afterTextColor2="rgba(212,175,55,0.65)"
         afterPosition="center"
-        fontSize={80}
-        tabletFontSize={56}
-        phoneFontSize={40}
+        fontSize={52}
+        tabletFontSize={40}
+        phoneFontSize={30}
         fontWeight={100}
-        letterSpacing="0.03em"
-        lineHeight={1.12}
+        letterSpacing="0.04em"
+        lineHeight={1.15}
       />
 
       <Pitch />

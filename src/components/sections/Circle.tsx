@@ -1,6 +1,8 @@
 "use client";
 
 import { CREATORS } from "@/data/creators";
+import Noise from "@/components/ui/Noise";
+
 
 const NICHES = ["Tech", "Finance", "Fashion", "Fitness", "Food", "Travel", "Beauty", "Comedy", "Education", "Business", "Lifestyle", "Music"];
 
@@ -20,7 +22,8 @@ export default function Circle() {
   const display = CREATORS;
 
   return (
-    <section id="circle" style={{ background: "#0d0d0d", padding: "96px 0 80px" }}>
+    <section id="circle" style={{ background: "#0d0d0d", padding: "96px 0 80px", position: "relative" }}>
+      <Noise opacity={0.18} size={1} fps={20} blendMode="overlay" contrast={0.55} />
       <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
 
         {/* Heading */}

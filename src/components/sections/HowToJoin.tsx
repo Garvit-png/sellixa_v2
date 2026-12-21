@@ -4,6 +4,8 @@ import { useState } from "react";
 import { JOIN_STEPS, JOIN_CONTENT } from "@/data/steps";
 import { FAQ, FAQ_CONTENT } from "@/data/faq";
 import { SITE } from "@/data/site";
+import Noise from "@/components/ui/Noise";
+
 
 export default function HowToJoin() {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
@@ -15,7 +17,8 @@ export default function HowToJoin() {
   };
 
   return (
-    <section id="join" style={{ background: "#0a0a0a", padding: "96px 0 80px" }}>
+    <section id="join" style={{ background: "#0a0a0a", padding: "96px 0 80px", position: "relative" }}>
+      <Noise opacity={0.18} size={1} fps={20} blendMode="overlay" contrast={0.55} />
       <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "0 24px" }}>
 
         {/* Heading */}

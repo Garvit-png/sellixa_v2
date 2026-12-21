@@ -1,10 +1,13 @@
 "use client";
 
 import { REWARDS, REWARDS_CONTENT } from "@/data/rewards";
+import Noise from "@/components/ui/Noise";
+
 
 export default function Rewards() {
   return (
-    <section id="rewards" style={{ background: "#0d0d0d", padding: "96px 0 80px" }}>
+    <section id="rewards" style={{ background: "#0d0d0d", padding: "96px 0 80px", position: "relative" }}>
+      <Noise opacity={0.18} size={1} fps={20} blendMode="overlay" contrast={0.55} />
       <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
 
         {/* Heading */}

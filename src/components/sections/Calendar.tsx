@@ -2,13 +2,16 @@
 
 import { useState } from "react";
 import { CALENDAR, CALENDAR_CONTENT } from "@/data/calendar";
+import Noise from "@/components/ui/Noise";
+
 
 export default function Calendar() {
   const [activeTab, setActiveTab] = useState(0);
   const week = CALENDAR[activeTab];
 
   return (
-    <section id="calendar" style={{ background: "#0a0a0a", padding: "96px 0 80px" }}>
+    <section id="calendar" style={{ background: "#0a0a0a", padding: "96px 0 80px", position: "relative" }}>
+      <Noise opacity={0.18} size={1} fps={20} blendMode="overlay" contrast={0.55} />
       <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "0 24px" }}>
 
         {/* Heading */}

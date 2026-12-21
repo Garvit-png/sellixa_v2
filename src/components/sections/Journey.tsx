@@ -1,10 +1,13 @@
 "use client";
 
 import { JOURNEY_PHASES, WEEKLY_RHYTHM, JOURNEY_CONTENT } from "@/data/journey";
+import Noise from "@/components/ui/Noise";
+
 
 export default function Journey() {
   return (
-    <section id="journey" style={{ background: "#0a0a0a", padding: "96px 0 80px" }}>
+    <section id="journey" style={{ background: "#0a0a0a", padding: "96px 0 80px", position: "relative" }}>
+      <Noise opacity={0.18} size={1} fps={20} blendMode="overlay" contrast={0.55} />
       <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "0 24px" }}>
 
         {/* Heading */}
