@@ -53,24 +53,23 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-[#0a0a0a]"
-      style={{ minHeight: "150vh" }}
+      className="relative h-screen flex flex-col items-center justify-center overflow-hidden bg-[#0a0a0a]"
     >
-      {/* Heatwave — taller container so waves fill below the fold too */}
-      <div className="absolute inset-0 z-0" style={{ minHeight: "150vh" }}>
+      {/* Heatwave */}
+      <div className="absolute inset-0 z-0">
         <Heatwave
           colors={["#1a0a2e", "#d4af37", "#b8860b", "#0a0a0a", "#2d1b00", "#d4af37"]}
-          source="center"
-          spacing={1.3}
-          spread={2.2}
-          heat={1.1}
-          speed={0.5}
-          fill={0.22}
-          haze={0.5}
-          shimmer={0.2}
-          grain={0.15}
+          source="bottom"
+          spacing={1.1}
+          spread={1.4}
+          heat={1.3}
+          speed={0.7}
+          fill={0.18}
+          haze={0.4}
+          shimmer={0.3}
+          grain={0.18}
           fade={0}
-          opacity={0.9}
+          opacity={0.85}
           mouseInteraction
           clickWave
           intro
@@ -84,14 +83,14 @@ export default function Hero() {
         className="absolute inset-0 z-10 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 38%, rgba(10,10,10,0.80) 0%, rgba(10,10,10,0.25) 60%, transparent 100%)",
+            "radial-gradient(ellipse 72% 65% at 50% 45%, rgba(10,10,10,0.78) 0%, rgba(10,10,10,0.2) 70%, transparent 100%)",
         }}
       />
 
-      {/* Content — fixed inside first 100vh */}
+      {/* Content */}
       <div
         className="relative z-20 flex flex-col items-center text-center select-none"
-        style={{ marginTop: "24vh", paddingBottom: "8vh" }}
+        style={{ gap: 0, marginTop: "12vh" }}
       >
         {/* SELLIXA */}
         <h1
