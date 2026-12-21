@@ -53,7 +53,7 @@ export default function Circle() {
                 fontWeight={700}
               />
             </div>
-            <p style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.75rem", fontWeight: 300, marginTop: "2px" }}>combined followers</p>
+            <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "0.9rem", fontWeight: 300, marginTop: "4px", textAlign: "center" }}>combined followers</p>
           </div>
         </div>
 
