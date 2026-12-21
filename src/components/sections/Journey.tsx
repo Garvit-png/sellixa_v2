@@ -7,7 +7,7 @@ import Noise from "@/components/ui/Noise";
 export default function Journey() {
   return (
     <section id="journey" style={{ background: "#0a0a0a", padding: "96px 0 80px", position: "relative" }}>
-      <Noise opacity={0.18} size={1} fps={20} blendMode="overlay" contrast={0.55} />
+      <Noise opacity={0.5} size={1} fps={24} blendMode="screen" contrast={1.4} colored={false} flicker={0.08} />
       <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "0 24px" }}>
 
         {/* Heading */}

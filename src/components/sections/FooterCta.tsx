@@ -12,7 +12,7 @@ export default function FooterCta() {
 
   return (
     <footer style={{ background: "#080808", borderTop: "1px solid rgba(255,255,255,0.05)", position: "relative" }}>
-      <Noise opacity={0.18} size={1} fps={20} blendMode="overlay" contrast={0.55} />
+      <Noise opacity={0.5} size={1} fps={24} blendMode="screen" contrast={1.4} colored={false} flicker={0.08} />
       {/* CTA block */}
       <div style={{ maxWidth: "900px", margin: "0 auto", padding: "96px 24px 72px", textAlign: "center" }}>
         <h2 style={{
