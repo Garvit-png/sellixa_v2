@@ -9,7 +9,6 @@ import Rewards from "@/components/sections/Rewards";
 import HowToJoin from "@/components/sections/HowToJoin";
 import Accelerator from "@/components/sections/Accelerator";
 import FooterCta from "@/components/sections/FooterCta";
-import PaperPlane from "@/components/shared/PaperPlane";
 
 export default function Home() {
   return (
@@ -25,7 +24,6 @@ export default function Home() {
       <HowToJoin />
       <Accelerator />
       <FooterCta />
-      <PaperPlane />
     </main>
   );
 }
