@@ -7,8 +7,7 @@ import Noise from "@/components/ui/Noise";
 
 export default function Accelerator() {
   return (
-    <section id="accelerator" style={{ background: "#0a0a0a", padding: "96px 0 80px", position: "relative" }}>
-      <Noise opacity={0.5} size={1} fps={24} blendMode="screen" contrast={1.4} colored={false} flicker={0.08} />
+    <section id="accelerator" style={{ background: "#0a0a0a", padding: "96px 0 80px" }}>
       <div style={{ maxWidth: "900px", margin: "0 auto", padding: "0 24px", textAlign: "center" }}>
 
         <p style={{ color: "rgba(212,175,55,0.6)", fontSize: "0.62rem", fontWeight: 500, letterSpacing: "0.26em", textTransform: "uppercase", marginBottom: "20px" }}>

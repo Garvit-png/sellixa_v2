@@ -34,11 +34,8 @@ export default function Home() {
         beforeTextColor="#ffffff"
         beforeTextColor2="rgba(212,175,55,0.7)"
         beforePosition="center"
-        afterText="Your 45 days"
-        afterText2="start here."
-        afterTextColor="#ffffff"
-        afterTextColor2="rgba(212,175,55,0.65)"
-        afterPosition="center"
+        afterText=""
+        afterText2=""
         fontSize={52}
         tabletFontSize={40}
         phoneFontSize={30}

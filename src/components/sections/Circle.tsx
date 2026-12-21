@@ -22,8 +22,7 @@ export default function Circle() {
   const display = CREATORS;
 
   return (
-    <section id="circle" style={{ background: "#0d0d0d", padding: "96px 0 80px", position: "relative" }}>
-      <Noise opacity={0.5} size={1} fps={24} blendMode="screen" contrast={1.4} colored={false} flicker={0.08} />
+    <section id="circle" style={{ background: "#0d0d0d", padding: "96px 0 80px" }}>
       <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
 
         {/* Heading */}
